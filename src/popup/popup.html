@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DarkGuard AI</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="dg-header">
+        <div class="dg-logo">
+          <span class="dg-logo-mark">◈</span>
+          <span class="dg-logo-text">DarkGuard AI</span>
+        </div>
+        <div class="dg-domain" id="domain-label">—</div>
+      </header>
+
+      <section class="dg-score-card" id="score-card">
+        <div class="dg-grade" id="grade-value">–</div>
+        <div class="dg-score-meta">
+          <div class="dg-score-number"><span id="score-value">–</span><span class="dg-score-suffix">/100</span></div>
+          <div class="dg-findings-count" id="findings-count">Scanning…</div>
+        </div>
+      </section>
+
+      <section class="dg-breakdown" id="breakdown"></section>
+
+      <section class="dg-list" id="evidence-list">
+        <div class="dg-empty" id="empty-state">No dark patterns detected yet on this page.</div>
+      </section>
+
+      <footer class="dg-footer">
+        <button id="clear-btn" class="dg-clear-btn">Clear findings for this site</button>
+        <span class="dg-footer-note">All detection runs on-device. Nothing leaves your browser.</span>
+      </footer>
+    </div>
+    <script type="module" src="popup.ts"></script>
+  </body>
+</html>

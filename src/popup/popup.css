@@ -1,0 +1,199 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 340px;
+  background: #0b0b0d;
+  color: #f4f4f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.dg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #1f1f23;
+}
+
+.dg-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.dg-logo-mark {
+  color: #dc2626;
+  font-size: 16px;
+}
+
+.dg-domain {
+  font-size: 11px;
+  color: #9ca3af;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dg-score-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border-bottom: 1px solid #1f1f23;
+}
+
+.dg-grade {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  background: #18181b;
+  border: 1px solid #27272a;
+}
+
+.dg-grade.grade-a {
+  color: #22c55e;
+  border-color: #14532d;
+}
+.dg-grade.grade-b {
+  color: #84cc16;
+  border-color: #3f6212;
+}
+.dg-grade.grade-c {
+  color: #eab308;
+  border-color: #713f12;
+}
+.dg-grade.grade-d {
+  color: #f97316;
+  border-color: #7c2d12;
+}
+.dg-grade.grade-f {
+  color: #ef4444;
+  border-color: #7f1d1d;
+}
+
+.dg-score-number {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dg-score-suffix {
+  font-size: 12px;
+  color: #71717a;
+  margin-left: 2px;
+}
+
+.dg-findings-count {
+  font-size: 11px;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+.dg-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #1f1f23;
+}
+
+.dg-chip {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #d4d4d8;
+}
+
+.dg-chip-count {
+  color: #f87171;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.dg-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 8px 16px;
+}
+
+.dg-empty {
+  padding: 24px 4px;
+  text-align: center;
+  font-size: 12px;
+  color: #71717a;
+}
+
+.dg-evidence-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #1a1a1d;
+  cursor: pointer;
+}
+
+.dg-evidence-item:last-child {
+  border-bottom: none;
+}
+
+.dg-evidence-category {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #f87171;
+}
+
+.dg-evidence-snippet {
+  font-size: 12px;
+  color: #e4e4e7;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.dg-evidence-meta {
+  font-size: 10px;
+  color: #71717a;
+  margin-top: 4px;
+}
+
+.dg-footer {
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #1f1f23;
+}
+
+.dg-clear-btn {
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #f4f4f5;
+  font-size: 11px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dg-clear-btn:hover {
+  background: #27272a;
+}
+
+.dg-footer-note {
+  font-size: 10px;
+  color: #52525b;
+  text-align: center;
+}
