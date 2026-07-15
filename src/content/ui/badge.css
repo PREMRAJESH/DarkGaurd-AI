@@ -1,0 +1,78 @@
+.dg-flagged-outline {
+  outline: 2px dashed #dc2626 !important;
+  outline-offset: 2px !important;
+  position: relative !important;
+}
+
+.dg-badge {
+  all: initial;
+  position: absolute;
+  z-index: 2147483647;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #dc2626;
+  border: 2px solid #111114;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 11px/1 -apple-system, system-ui, sans-serif;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.dg-badge:hover {
+  transform: scale(1.15);
+}
+
+.dg-tooltip {
+  all: initial;
+  position: absolute;
+  z-index: 2147483647;
+  max-width: 260px;
+  background: #111114;
+  color: #f4f4f5;
+  font: 12px/1.45 -apple-system, system-ui, sans-serif;
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  display: none;
+}
+
+.dg-tooltip.dg-tooltip-visible {
+  display: block;
+}
+
+.dg-tooltip-category {
+  display: block;
+  font-weight: 700;
+  color: #f87171;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.dg-tooltip-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+.dg-flash-highlight {
+  animation: dg-flash 1.6s ease-in-out;
+}
+
+@keyframes dg-flash {
+  0%,
+  100% {
+    box-shadow: none;
+  }
+  20%,
+  60% {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.5);
+  }
+}

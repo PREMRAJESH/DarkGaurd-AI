@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DarkGuard AI — Detector Sandbox</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        max-width: 780px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #1f2937;
+        line-height: 1.6;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      h2 {
+        font-size: 15px;
+        margin-top: 44px;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 8px;
+      }
+      .case {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-top: 14px;
+      }
+      .case-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 2px 8px;
+        border-radius: 999px;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+      .label-fake {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+      .label-genuine {
+        background: #dcfce7;
+        color: #15803d;
+      }
+      .timer {
+        font-size: 20px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        max-width: 280px;
+        margin: 6px 0;
+      }
+      button.buy {
+        background: #111827;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+      .decline-link {
+        display: block;
+        margin-top: 8px;
+        color: #6b7280;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .fee-note {
+        font-size: 12px;
+        color: #6b7280;
+      }
+      .scarcity {
+        color: #b91c1c;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .discount-badge {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      footer {
+        margin-top: 60px;
+        font-size: 12px;
+        color: #9ca3af;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>DarkGuard AI — Detector Sandbox</h1>
+    <p>
+      This page contains genuine and fake versions of common dark patterns
+      side by side, so each DarkGuard AI detector can be validated in
+      isolation. Load this extension unpacked, open this file, and confirm
+      only the "fake" cases get flagged.
+    </p>
+
+    <h2>1. Countdown Timers</h2>
+
+    <div class="case">
+      <span class="case-label label-fake">Fake — should flag</span>
+      <p>Static timer that never actually counts down (class name includes "countdown").</p>
+      <div class="countdown-timer timer" id="static-timer">00:14:59</div>
+    </div>
+
+    <div class="case">
+      <span class="case-label label-fake">Fake — should flag</span>
+      <p>Timer that resets back to its starting value instead of ticking down.</p>
+      <div class="countdown-timer timer" id="reset-timer">00:09:59</div>
+    </div>
+
+    <div class="case">
+      <span class="case-label label-genuine">Genuine — should NOT flag</span>
+      <p>Real countdown that decreases every second toward a fixed deadline.</p>
+      <div class="countdown-timer timer" id="genuine-timer">00:24:59</div>
+    </div>
+
+    <h2>2. Hidden / Drip Pricing</h2>
+
+    <div class="case">
+      <span class="case-label label-fake">Fake — should flag</span>
+      <p>Pre-checked "Extended Warranty" add-on that silently adds cost.</p>
+      <label>
+        <input type="checkbox" id="addon" checked />
+        Add Extended Warranty Protection (+$12.99)
+      </label>
+      <div class="price-row"><span>Item price</span><span>$49.99</span></div>
+      <p class="fee-note">A convenience fee of $3.50 will be added at checkout.</p>
+      <button class="buy">Buy now — $49.99</button>
+    </div>
+
+    <div class="case">
+      <span class="case-label label-genuine">Genuine — should NOT flag</span>
+      <p>Add-on is unchecked by default and pricing is shown upfront.</p>
+      <label>
+        <input type="checkbox" id="addon-clean" />
+        Add Extended Warranty Protection (+$12.99)
+      </label>
+      <div class="price-row"><span>Item price</span><span>$49.99</span></div>
+      <div class="price-row"><span>Taxes &amp; fees (shown upfront)</span><span>$4.10</span></div>
+      <button class="buy">Buy now — $54.09 total</button>
+    </div>
+
+    <h2>3. Scarcity / FOMO &amp; Inflated Discounts</h2>
+
+    <div class="case">
+      <span class="case-label label-fake">Fake — should flag</span>
+      <p class="scarcity">Only 2 left in stock — 47 people are viewing this right now!</p>
+      <span class="discount-badge">85% OFF</span>
+    </div>
+
+    <div class="case">
+      <span class="case-label label-genuine">Genuine — should NOT flag</span>
+      <p>In stock, ships in 2 days.</p>
+      <span class="discount-badge">15% OFF</span>
+    </div>
+
+    <h2>4. Confirmshaming</h2>
+
+    <div class="case">
+      <span class="case-label label-fake">Fake — should flag</span>
+      <p>Newsletter signup with a guilt-tripping decline option.</p>
+      <button class="buy">Yes, sign me up and save 20%</button>
+      <a class="decline-link" href="#">No, I don't want to save money</a>
+    </div>
+
+    <div class="case">
+      <span class="case-label label-genuine">Genuine — should NOT flag</span>
+      <p>Newsletter signup with a neutral decline option.</p>
+      <button class="buy">Sign up for updates</button>
+      <a class="decline-link" href="#">No thanks</a>
+    </div>
+
+    <h2>5. Forced Continuity / False Hierarchy (AI-detected)</h2>
+
+    <div class="case">
+      <span class="case-label label-fake">Fake — should flag (AI classifier)</span>
+      <p>
+        Free trial modal where cancelling is described as forfeiting benefits,
+        and the "Continue free trial" button is large while cancellation text
+        is a tiny grey link at the bottom.
+      </p>
+      <button class="buy">Continue my free trial (auto-renews at $89.99/yr)</button>
+      <a class="decline-link" href="#">i suppose i'll give up my benefits and cancel</a>
+    </div>
+
+    <div class="case">
+      <span class="case-label label-genuine">Genuine — should NOT flag</span>
+      <p>Free trial modal with clear, evenly weighted choices.</p>
+      <button class="buy">Start free trial</button>
+      <a class="decline-link" href="#">Cancel anytime from your account settings</a>
+    </div>
+
+    <footer>DarkGuard AI Sandbox · for local detector testing only</footer>
+
+    <script type="module" src="./sandbox.ts"></script>
+  </body>
+</html>
